@@ -14,13 +14,13 @@
     {
       "name": "strspc-pr-review-skills",
       "description": "Setup and diagnostic skills for the pr-auto-approve GitHub Action, resolved from its own repo at the pinned release",
-      "version": "1.12.3",
+      "version": "1.13.0",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/SteerSpec/strspc-pr-review.git",
         "path": "skills",
-        "ref": "v1.12.3",
-        "sha": "5109d39f6c34d8442e3c9cd099986748662e05da"
+        "ref": "v1.13.0",
+        "sha": "f45ac17903b584b799d627fdc76ba51a70971eda"
       },
       "strict": false,
       "skills": [
