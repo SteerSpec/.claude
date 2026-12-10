@@ -122,13 +122,6 @@
           "org-standards"
         ],
         "sections_hash": "b3_742776293e8b0c425367375238d7601eca5e44d6319b1cdc55917389a3d7634e"
-      },
-      "dependabot": {
-        "version": "1.0.1",
-        "hash": "b3_48aa85daa16a190edd2e7866fa329515763615b27c665e2e5c90365084a22fa9",
-        "timestamp": "2026-11-25T13:32:07.747433649Z",
-        "pr_number": 17,
-        "pr_status": "open"
       }
     },
     "SteerSpec/strspc-pr-review": {
