@@ -13,15 +13,15 @@
     "SteerSpec/strspc-CLI": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_41e5fcc1686378e970a469896980b13f1e129507a029afffd5d355cbdec70e91",
-        "timestamp": "2026-12-11T18:01:57.233301036Z",
+        "hash": "b3_359e061f32b45ebadd0de2d9bbd281eff6409c3d060e7bbd03e0598a7b5d2a41",
+        "timestamp": "2026-12-11T18:38:49.756634468Z",
         "pr_number": 499,
         "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
+        "sections_hash": "b3_1631abd32c541caea3f9e12e1676d2027ab639038ef502c6ad4020132a041ad8"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -42,15 +42,15 @@
     "SteerSpec/strspc-cloud": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_1b0ee0184968d691b4df2ffef5bad0915cf12827183543eecc4ec7c888533365",
-        "timestamp": "2026-12-11T18:01:46.421183688Z",
+        "hash": "b3_a5f3843ba3c6eff5213e0d81f62f74f386a34afeb57ed14b5169ed51f4e2bbfd",
+        "timestamp": "2026-12-11T18:38:46.187946872Z",
         "pr_number": 50,
         "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
+        "sections_hash": "b3_1631abd32c541caea3f9e12e1676d2027ab639038ef502c6ad4020132a041ad8"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -64,15 +64,15 @@
     "SteerSpec/strspc-demo": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_1b0ee0184968d691b4df2ffef5bad0915cf12827183543eecc4ec7c888533365",
-        "timestamp": "2026-12-11T18:01:50.690306029Z",
+        "hash": "b3_a5f3843ba3c6eff5213e0d81f62f74f386a34afeb57ed14b5169ed51f4e2bbfd",
+        "timestamp": "2026-12-11T18:38:30.453437301Z",
         "pr_number": 7,
         "pr_status": "open",
         "previous_version": "1.0.3",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
+        "sections_hash": "b3_1631abd32c541caea3f9e12e1676d2027ab639038ef502c6ad4020132a041ad8"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -90,15 +90,15 @@
     "SteerSpec/strspc-manager": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_2d73d310c55779f0dee3fe420fbf666289422da1b00be6162dbf7d22095da98b",
-        "timestamp": "2026-12-11T18:01:38.952892346Z",
-        "pr_number": 516,
+        "hash": "b3_e047af6741fc67e15cb6c1ad9a2bde6d477a9ab8c61c5790db12eea29c07c4d6",
+        "timestamp": "2026-12-11T18:38:33.583405556Z",
+        "pr_number": 518,
         "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
+        "sections_hash": "b3_1631abd32c541caea3f9e12e1676d2027ab639038ef502c6ad4020132a041ad8"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -119,43 +119,43 @@
     "SteerSpec/strspc-pr-approval": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_3ac3ba602238190f451f82eadd2a138f4519cf7b3548318f4f9ca997950c2f9c",
-        "timestamp": "2026-12-11T18:01:45.120097244Z",
+        "hash": "b3_ac3b583a9e26d2d00b7a6a4f1cfd0cb5f5c5220a633545444e76fedf44bf61a9",
+        "timestamp": "2026-12-11T18:38:34.037241058Z",
         "pr_number": 74,
         "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
+        "sections_hash": "b3_1631abd32c541caea3f9e12e1676d2027ab639038ef502c6ad4020132a041ad8"
       }
     },
     "SteerSpec/strspc-pr-review": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_c8130af2ca5a5c032c16c5756f5c736da6be94163aea8834089a8abd152fd9c2",
-        "timestamp": "2026-12-11T18:01:51.635433031Z",
-        "pr_number": 258,
+        "hash": "b3_b04b0fe765379d2c93577b903dcc7604b3ab9883686bf787b20f9111d226af7b",
+        "timestamp": "2026-12-11T18:38:36.997207191Z",
+        "pr_number": 259,
         "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
+        "sections_hash": "b3_1631abd32c541caea3f9e12e1676d2027ab639038ef502c6ad4020132a041ad8"
       }
     },
     "SteerSpec/strspc-rules": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_1b0ee0184968d691b4df2ffef5bad0915cf12827183543eecc4ec7c888533365",
-        "timestamp": "2026-12-11T18:01:52.6170595Z",
-        "pr_number": 324,
+        "hash": "b3_a5f3843ba3c6eff5213e0d81f62f74f386a34afeb57ed14b5169ed51f4e2bbfd",
+        "timestamp": "2026-12-11T18:38:40.078215366Z",
+        "pr_number": 325,
         "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
+        "sections_hash": "b3_1631abd32c541caea3f9e12e1676d2027ab639038ef502c6ad4020132a041ad8"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -176,15 +176,15 @@
     "SteerSpec/strspc-spec": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_ffe894f99453aa8d333df919f75052c1ddd1d497f6c5e4388984cde6ff7a31c6",
-        "timestamp": "2026-12-11T18:01:38.602805317Z",
+        "hash": "b3_380a2584e4a6def94f8c9d79c5ee713798a11c9e96c5a48376ec11c4d83e9ea2",
+        "timestamp": "2026-12-11T18:38:40.34475285Z",
         "pr_number": 92,
         "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
+        "sections_hash": "b3_1631abd32c541caea3f9e12e1676d2027ab639038ef502c6ad4020132a041ad8"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -198,15 +198,15 @@
     "SteerSpec/strspc-sync": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_4a4d47a6ac36df0ec14c2a0886f243da0ac00893ea4fa6885735a59a3931248c",
-        "timestamp": "2026-12-11T18:01:39.517183901Z",
-        "pr_number": 314,
+        "hash": "b3_93306d1ac42f6a82165bc6feb9ddc957d048cbb029aaf31816339a3c0ec4c1ef",
+        "timestamp": "2026-12-11T18:38:44.423505944Z",
+        "pr_number": 315,
         "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
+        "sections_hash": "b3_1631abd32c541caea3f9e12e1676d2027ab639038ef502c6ad4020132a041ad8"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -225,15 +225,15 @@
     "SteerSpec/strspc-www": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_3ebb22715ded8902d948938368c58c929b7b3ae52b3cc326d1cf64f6868a90d9",
-        "timestamp": "2026-12-11T18:01:45.416254749Z",
+        "hash": "b3_b060c0f584b7b7f668c163d3cfc8368de3e3aca24a9ab7fd5787c6ea2b158b44",
+        "timestamp": "2026-12-11T18:38:45.731335108Z",
         "pr_number": 398,
         "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
+        "sections_hash": "b3_1631abd32c541caea3f9e12e1676d2027ab639038ef502c6ad4020132a041ad8"
       },
       "pr-title": {
         "version": "1.0.0",
@@ -245,6 +245,6 @@
       }
     }
   },
-  "hash": "b3_f56e8f100e4e7ed276a5f44550f185745afe3bde1375ea1ed19436dcb96f39e0",
-  "updated_at": "2026-12-11T18:01:57.233409549Z"
+  "hash": "b3_4850b00d034a03f8de77fe32e2c1860d53b917a83e00707a911bb3d38a589d39",
+  "updated_at": "2026-12-11T18:38:49.756802328Z"
 }
