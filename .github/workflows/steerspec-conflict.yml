@@ -16,8 +16,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: SteerSpec/strspc-sync/conflict@v0.4.5
+      - uses: SteerSpec/strspc-sync/conflict@v0.5.0
         with:
           tiers: '1,2'
           app-id: ${{ secrets.STEERSPEC_APP_ID }}
           private-key: ${{ secrets.STEERSPEC_PRIVATE_KEY }}
+          hash-key: ${{ secrets.STEERSPEC_CONFLICT_HASH_KEY }}
