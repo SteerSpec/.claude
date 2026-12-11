@@ -224,8 +224,8 @@
     "SteerSpec/strspc-www": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_bd5b37a2a36c0b4bcfc86da74174524748a384e20dec06d5a1559a60782b4d63",
-        "timestamp": "2026-12-11T11:46:18.406734743Z",
+        "hash": "b3_c42c5d874ff3e371c1d5a1cbf24dd1e5ba2761643d6352c363242427a3d4f7d6",
+        "timestamp": "2026-12-11T17:59:07.826952355Z",
         "pr_number": 316,
         "pr_status": "merged",
         "previous_version": "1.0.2",
@@ -239,11 +239,11 @@
         "hash": "b3_acd114cc34658c221c6a0f83ea8b80115ad9a0bf5cf0cfe552777580d7098203",
         "timestamp": "2026-12-11T17:15:47.004161561Z",
         "pr_number": 397,
-        "pr_status": "open",
+        "pr_status": "merged",
         "previous_version": "1.0.0"
       }
     }
   },
-  "hash": "b3_e777433fcb2300576ed53a6557015f23001060dcdc978a15691dede80c0cf55f",
-  "updated_at": "2026-12-11T17:15:47.004284996Z"
+  "hash": "b3_78d3ab4b9c83f76222d38792c283a5cac0ffe6b79e647a34a6435f779143d6db",
+  "updated_at": "2026-12-11T17:59:07.995657106Z"
 }
