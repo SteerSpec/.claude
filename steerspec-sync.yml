@@ -53,9 +53,9 @@ templates:
   # per repo for a duplicate copy, so they stay plugin-only until the owner
   # decides whether the plugin or the synced files are the canonical channel.
 
-# Resolves to ten repos today: strspc-rules, strspc-manager, strspc-CLI,
+# Resolves to eleven repos today: strspc-rules, strspc-manager, strspc-CLI,
 # strspc-sync, strspc-pr-review, strspc-pr-approval, strspc-www, strspc-spec,
-# strspc-cloud and homebrew-tap
+# strspc-cloud, strspc-demo and homebrew-tap
 # (strspc-www and strspc-cloud are not public; the App is installed on every repo of the org,
 # so discovery sees them).
 targets:
@@ -72,7 +72,7 @@ targets:
   # dependabot.yml, which the full-replace dependabot template would overwrite.
   #
   # pr-title goes only to the repos whose required title check is pr-title.yml
-  # (rules, manager, CLI, sync, www). The others check titles another way: a
+  # (rules, manager, CLI, sync, www, demo). The others check titles another way: a
   # job in ci.yml (spec, pr-approval), commitlint (homebrew-tap), or not at all
   # (pr-review, cloud).
   overrides:
