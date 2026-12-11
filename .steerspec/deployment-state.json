@@ -236,11 +236,14 @@
       },
       "pr-title": {
         "version": "1.0.0",
-        "hash": "b3_8fe596587c3742498fdc11c0811f62d3f5ef6d4bbd4f9b06a81ba4805aa7b53c",
-        "timestamp": "2026-11-28T14:15:51.64842986Z"
+        "hash": "b3_acd114cc34658c221c6a0f83ea8b80115ad9a0bf5cf0cfe552777580d7098203",
+        "timestamp": "2026-12-11T17:15:47.004161561Z",
+        "pr_number": 397,
+        "pr_status": "open",
+        "previous_version": "1.0.0"
       }
     }
   },
-  "hash": "b3_590d1d98a08879f5ecf07e97b1019dcf30fd131e70edb9298a246ce556a3c490",
-  "updated_at": "2026-12-11T11:46:18.567454275Z"
+  "hash": "b3_e777433fcb2300576ed53a6557015f23001060dcdc978a15691dede80c0cf55f",
+  "updated_at": "2026-12-11T17:15:47.004284996Z"
 }
