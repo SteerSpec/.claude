@@ -13,15 +13,15 @@
     "SteerSpec/strspc-CLI": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_805db662cdaf11138d57998f2fe15186cfa42b16e0e9ada6319645947d2b68dd",
-        "timestamp": "2026-11-27T17:20:30.243542431Z",
-        "pr_number": 398,
-        "pr_status": "merged",
+        "hash": "b3_41e5fcc1686378e970a469896980b13f1e129507a029afffd5d355cbdec70e91",
+        "timestamp": "2026-12-11T18:01:57.233301036Z",
+        "pr_number": 499,
+        "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_742776293e8b0c425367375238d7601eca5e44d6319b1cdc55917389a3d7634e"
+        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -42,15 +42,15 @@
     "SteerSpec/strspc-cloud": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_0c7fd2c3703acbe49499590e9d121875fd5dd4ac292f46c4945b1a9d2437818f",
-        "timestamp": "2026-11-27T17:20:37.759102273Z",
-        "pr_number": 40,
-        "pr_status": "merged",
+        "hash": "b3_1b0ee0184968d691b4df2ffef5bad0915cf12827183543eecc4ec7c888533365",
+        "timestamp": "2026-12-11T18:01:46.421183688Z",
+        "pr_number": 50,
+        "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_742776293e8b0c425367375238d7601eca5e44d6319b1cdc55917389a3d7634e"
+        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -64,14 +64,15 @@
     "SteerSpec/strspc-demo": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_0c7fd2c3703acbe49499590e9d121875fd5dd4ac292f46c4945b1a9d2437818f",
-        "timestamp": "2026-12-09T09:44:33.883996836Z",
-        "pr_number": 3,
-        "pr_status": "merged",
+        "hash": "b3_1b0ee0184968d691b4df2ffef5bad0915cf12827183543eecc4ec7c888533365",
+        "timestamp": "2026-12-11T18:01:50.690306029Z",
+        "pr_number": 7,
+        "pr_status": "open",
+        "previous_version": "1.0.3",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_742776293e8b0c425367375238d7601eca5e44d6319b1cdc55917389a3d7634e"
+        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -89,15 +90,15 @@
     "SteerSpec/strspc-manager": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_4ab33e57def2a128ab72c4f940cc852ada3f4de54e061e80fbd692ae606737e7",
-        "timestamp": "2026-11-27T17:20:36.81723307Z",
-        "pr_number": 423,
-        "pr_status": "merged",
+        "hash": "b3_2d73d310c55779f0dee3fe420fbf666289422da1b00be6162dbf7d22095da98b",
+        "timestamp": "2026-12-11T18:01:38.952892346Z",
+        "pr_number": 516,
+        "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_742776293e8b0c425367375238d7601eca5e44d6319b1cdc55917389a3d7634e"
+        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -118,43 +119,43 @@
     "SteerSpec/strspc-pr-approval": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_699bf467978b8c1d5438a458a466388c7dced4cd9facf9915c2d6c844f0da735",
-        "timestamp": "2026-12-11T11:46:15.098085864Z",
-        "pr_number": 32,
-        "pr_status": "merged",
+        "hash": "b3_3ac3ba602238190f451f82eadd2a138f4519cf7b3548318f4f9ca997950c2f9c",
+        "timestamp": "2026-12-11T18:01:45.120097244Z",
+        "pr_number": 74,
+        "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_742776293e8b0c425367375238d7601eca5e44d6319b1cdc55917389a3d7634e"
+        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
       }
     },
     "SteerSpec/strspc-pr-review": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_865e9ced3140533a772ef6500ae518d0a9287b5640ffdb340c9ad6f2650de248",
-        "timestamp": "2026-12-11T11:46:18.567333733Z",
-        "pr_number": 222,
-        "pr_status": "merged",
+        "hash": "b3_c8130af2ca5a5c032c16c5756f5c736da6be94163aea8834089a8abd152fd9c2",
+        "timestamp": "2026-12-11T18:01:51.635433031Z",
+        "pr_number": 258,
+        "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_742776293e8b0c425367375238d7601eca5e44d6319b1cdc55917389a3d7634e"
+        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
       }
     },
     "SteerSpec/strspc-rules": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_0c7fd2c3703acbe49499590e9d121875fd5dd4ac292f46c4945b1a9d2437818f",
-        "timestamp": "2026-11-27T17:20:20.560207246Z",
-        "pr_number": 223,
-        "pr_status": "merged",
+        "hash": "b3_1b0ee0184968d691b4df2ffef5bad0915cf12827183543eecc4ec7c888533365",
+        "timestamp": "2026-12-11T18:01:52.6170595Z",
+        "pr_number": 324,
+        "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_742776293e8b0c425367375238d7601eca5e44d6319b1cdc55917389a3d7634e"
+        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -175,15 +176,15 @@
     "SteerSpec/strspc-spec": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_c20894ded75a25ef5ce72738abe5328b69548cb30871f6b895178759904f3ee8",
-        "timestamp": "2026-12-09T09:44:25.19201499Z",
-        "pr_number": 74,
-        "pr_status": "merged",
+        "hash": "b3_ffe894f99453aa8d333df919f75052c1ddd1d497f6c5e4388984cde6ff7a31c6",
+        "timestamp": "2026-12-11T18:01:38.602805317Z",
+        "pr_number": 92,
+        "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_742776293e8b0c425367375238d7601eca5e44d6319b1cdc55917389a3d7634e"
+        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -197,15 +198,15 @@
     "SteerSpec/strspc-sync": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_204e18c2f06264f111d824adb66e707e39655eb5c31ecb3061f274bf7bf95e73",
-        "timestamp": "2026-11-27T17:20:28.482339593Z",
-        "pr_number": 287,
-        "pr_status": "merged",
+        "hash": "b3_4a4d47a6ac36df0ec14c2a0886f243da0ac00893ea4fa6885735a59a3931248c",
+        "timestamp": "2026-12-11T18:01:39.517183901Z",
+        "pr_number": 314,
+        "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_742776293e8b0c425367375238d7601eca5e44d6319b1cdc55917389a3d7634e"
+        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
       },
       "dependabot": {
         "version": "1.0.1",
@@ -224,15 +225,15 @@
     "SteerSpec/strspc-www": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_c42c5d874ff3e371c1d5a1cbf24dd1e5ba2761643d6352c363242427a3d4f7d6",
-        "timestamp": "2026-12-11T17:59:07.826952355Z",
-        "pr_number": 316,
-        "pr_status": "merged",
+        "hash": "b3_3ebb22715ded8902d948938368c58c929b7b3ae52b3cc326d1cf64f6868a90d9",
+        "timestamp": "2026-12-11T18:01:45.416254749Z",
+        "pr_number": 398,
+        "pr_status": "open",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
         ],
-        "sections_hash": "b3_742776293e8b0c425367375238d7601eca5e44d6319b1cdc55917389a3d7634e"
+        "sections_hash": "b3_eb82d13c5a91e203341ed3a41143db9bfa4eade4ea3a4cf85fffa72a5ac061aa"
       },
       "pr-title": {
         "version": "1.0.0",
@@ -244,6 +245,6 @@
       }
     }
   },
-  "hash": "b3_78d3ab4b9c83f76222d38792c283a5cac0ffe6b79e647a34a6435f779143d6db",
-  "updated_at": "2026-12-11T17:59:07.995657106Z"
+  "hash": "b3_f56e8f100e4e7ed276a5f44550f185745afe3bde1375ea1ed19436dcb96f39e0",
+  "updated_at": "2026-12-11T18:01:57.233409549Z"
 }
