@@ -1,0 +1,53 @@
+{
+  "bypass_actors": [
+    {
+      "actor_id": null,
+      "actor_type": "OrganizationAdmin",
+      "bypass_mode": "pull_request"
+    }
+  ],
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "refs/heads/develop",
+        "refs/heads/main"
+      ]
+    },
+    "repository_name": {
+      "exclude": [],
+      "include": [
+        ".github",
+        "strspc-CLI",
+        "strspc-manager",
+        "strspc-pr-approval",
+        "strspc-pr-review",
+        "strspc-rules",
+        "strspc-spec",
+        "strspc-sync",
+        "strspc-www"
+      ],
+      "protected": true
+    }
+  },
+  "enforcement": "active",
+  "name": "strspc-gate",
+  "rules": [
+    {
+      "parameters": {
+        "do_not_enforce_on_create": false,
+        "workflows": [
+          {
+            "path": ".github/workflows/strspc-required.yml",
+            "ref": "refs/tags/v1",
+            "repository_id": 1187818478
+          }
+        ]
+      },
+      "type": "workflows"
+    }
+  ],
+  "source": "SteerSpec",
+  "source_type": "Organization",
+  "target": "branch"
+}

@@ -1,0 +1,94 @@
+name: Ruleset drift
+
+# Weekly check that the org rulesets, and the strspc-gate variables of the
+# repos the gate covers, still match the snapshot in .github/rulesets/
+# (SteerSpec/strspc-cloud#44, item 1). Opens or updates one `ruleset-drift`
+# issue listing the differences, and closes it once live matches again.
+#
+# After an intended change in the org settings, run
+# .github/scripts/rulesets-snapshot.sh and open a PR with the result.
+#
+# The steerspec-sync App token is read-only: it needs these App permissions,
+# granted on the App and accepted on the org installation:
+#   Organization administration: read   org rulesets
+#   Variables: read                     repo Actions variables
+#   Organization variables: read        org Actions variables
+# Without them the snapshot step fails, and the run fails rather than closing
+# the issue as clean. The issue itself is written with GITHUB_TOKEN.
+
+on:
+  schedule:
+    - cron: "0 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ruleset-drift
+  cancel-in-progress: false
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+        with:
+          app-id: ${{ secrets.STEERSPEC_APP_ID }}
+          private-key: ${{ secrets.STEERSPEC_PRIVATE_KEY }}
+          owner: SteerSpec
+          permission-organization-administration: read
+          # Not declared in this version's action.yml, so Actions warns
+          # "Unexpected input". The action requests every permission-* input
+          # it is given (lib/get-permissions-from-inputs.js); the first run
+          # shows whether GitHub accepts these two names.
+          permission-actions-variables: read
+          permission-organization-actions-variables: read
+
+      - name: Compare live settings with the snapshot
+        id: drift
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPORT: ${{ runner.temp }}/ruleset-drift.md
+        run: |
+          set +e
+          .github/scripts/rulesets-drift.sh "$REPORT"
+          rc=$?
+          set -e
+          if [ -f "$REPORT" ]; then cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"; fi
+          case "$rc" in
+            0) echo "drift=false" >> "$GITHUB_OUTPUT" ;;
+            3) echo "drift=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::drift check failed (exit $rc)"; exit "$rc" ;;
+          esac
+
+      - name: Open, update or close the ruleset-drift issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DRIFT: ${{ steps.drift.outputs.drift }}
+          REPORT: ${{ runner.temp }}/ruleset-drift.md
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          gh label create ruleset-drift --color B60205 \
+            --description "Org rulesets or strspc-gate variables differ from .github/rulesets/" --force
+          issue="$(gh issue list --label ruleset-drift --state open --json number --jq '.[0].number // empty')"
+          if [ "$DRIFT" = "true" ]; then
+            printf '\n\nLast checked: %s\n' "$RUN_URL" >> "$REPORT"
+            if [ -n "$issue" ]; then
+              gh issue edit "$issue" --body-file "$REPORT"
+              echo "Updated #$issue"
+            else
+              gh issue create --label ruleset-drift --body-file "$REPORT" \
+                --title "Ruleset drift: org rulesets or strspc-gate variables changed"
+            fi
+          elif [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "Live settings match the snapshot again: $RUN_URL"
+          fi

@@ -1,0 +1,16 @@
+[
+  {
+    "enforcement": "active",
+    "name": "Compliance",
+    "source": "consulare",
+    "source_type": "Enterprise",
+    "target": "branch"
+  },
+  {
+    "enforcement": "active",
+    "name": "Signed Commit",
+    "source": "consulare",
+    "source_type": "Enterprise",
+    "target": "branch"
+  }
+]

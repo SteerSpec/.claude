@@ -17,6 +17,7 @@ is about SteerSpec.
 | `.gitignore` | Keeps `settings.local.json` out of the repo | Copy unchanged |
 | `.github/workflows/steerspec-sync.yml`, `steerspec-monitor.yml`, `steerspec-conflict.yml` | Run strspc-sync with this repo as the central config (optional, see checklist item 6) | Copy unchanged if you use strspc-sync; they read only org secrets |
 | `steerspec-sync.yml`, `templates/` | What strspc-sync distributes and to whom | Rewrite: targets, exclusions and the template text are all SteerSpec's |
+| `.github/workflows/ruleset-drift.yml`, `.github/scripts/rulesets-*.sh`, `.github/rulesets/` | Weekly drift check of the org rulesets and the strspc-gate variables (optional, see checklist item 6) | Copy the workflow and scripts, change `ORG`, `GATE` and the gate constants if yours differ, then delete `.github/rulesets/` and run `rulesets-snapshot.sh` to take your own snapshot |
 
 Read the header comment of each workflow before changing anything in it. Each one records a
 choice that looked optional and was not (`pull_request_target` versus `pull_request`, PAT
@@ -64,7 +65,11 @@ Everything the workflows assume about the organization, in the order to set it u
    nothing else. The sync writes `.steerspec/deployment-state.json` back to this repo's
    default branch; when an org ruleset forces every change through a PR, add the App as a
    bypass actor for that ruleset or the state write fails. Land `steerspec-sync.yml` with
-   `sync.dry-run: true` first and read the job summary before flipping it.
+   `sync.dry-run: true` first and read the job summary before flipping it. A template whose
+   destination is under `.github/workflows/` (pr-title) also needs the App's Workflows
+   permission (read and write). `ruleset-drift.yml` mints a read-only token from the same
+   App and needs Organization administration, Variables and Organization variables, all
+   read.
 7. **Pin sync from a skills repo (optional).** If another repo publishes skills cross-linked
    here, its pin-sync workflow has to target your marketplace. SteerSpec's
    `strspc-pr-review` hard-codes `TARGET_REPO: SteerSpec/.claude` in
