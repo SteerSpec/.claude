@@ -69,7 +69,11 @@ Everything the workflows assume about the organization, in the order to set it u
    destination is under `.github/workflows/` (pr-title) also needs the App's Workflows
    permission (read and write). `ruleset-drift.yml` mints a read-only token from the same
    App and needs Organization rulesets, Variables and Organization variables, all read
-   (Organization administration read does not cover the org rulesets endpoints).
+   (Organization administration read does not cover the org rulesets endpoints). A
+   permission added to the App takes effect only after an org owner accepts it on the
+   App's organization installation (Settings → GitHub Apps → steerspec-sync); until then
+   the workflow's token step fails, because it requests a permission the installation
+   lacks.
 7. **Pin sync from a skills repo (optional).** If another repo publishes skills cross-linked
    here, its pin-sync workflow has to target your marketplace. SteerSpec's
    `strspc-pr-review` hard-codes `TARGET_REPO: SteerSpec/.claude` in
