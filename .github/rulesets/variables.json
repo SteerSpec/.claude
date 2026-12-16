@@ -1,0 +1,38 @@
+{
+  "org": {},
+  "repos": {
+    ".github": {
+      "STRSPC_RELEASE_BRANCH": "develop"
+    },
+    "strspc-CLI": {
+      "STRSPC_RELEASE_BRANCH": "develop"
+    },
+    "strspc-manager": {
+      "STRSPC_REFS": "true",
+      "STRSPC_REFS_ALLOW_STATE": "D,P,I",
+      "STRSPC_REFS_EXCLUDE": "src/render/testdata/**",
+      "STRSPC_RELEASE_BRANCH": "develop"
+    },
+    "strspc-pr-approval": {
+      "STRSPC_RELEASE_BRANCH": "develop"
+    },
+    "strspc-pr-review": {
+      "STRSPC_RELEASE_BRANCH": "develop"
+    },
+    "strspc-rules": {
+      "STRSPC_CORE": "true",
+      "STRSPC_RELEASE_BRANCH": "develop",
+      "STRSPC_RULES_PATH": "rules/core/"
+    },
+    "strspc-spec": {
+      "STRSPC_RELEASE_BRANCH": "develop"
+    },
+    "strspc-sync": {
+      "STRSPC_RELEASE_BRANCH": "develop"
+    },
+    "strspc-www": {
+      "STRSPC_CHECK": "false",
+      "STRSPC_LINT": "false"
+    }
+  }
+}

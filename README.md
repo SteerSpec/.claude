@@ -96,6 +96,8 @@ Three workflows drive it, all authenticated as the **steerspec-sync** GitHub App
 | `steerspec-monitor.yml` | weekly | Opens a `steerspec-drift` issue in a repo whose managed files no longer match, closes it when they do again |
 | `steerspec-conflict.yml` | weekly | Flags local Claude Code configuration that contradicts the org-managed one |
 
+A fourth workflow, `ruleset-drift.yml` (weekly), uses the same App with a read-only token. It compares the org rulesets, and the strspc-gate variables of the repos the gate covers, with the snapshot in `.github/rulesets/`. It opens a `ruleset-drift` issue when they differ and closes it when they match again. After an intended change, run `.github/scripts/rulesets-snapshot.sh` and open a PR with the result.
+
 The App's PRs run CI and auto-approve in the target repos like any other PR; merging stays a human decision there. To rehearse a template change without writing anything, dispatch `steerspec-sync.yml` with the `dry-run` input on (or set `sync.dry-run: true` in the config).
 
 ## Layout
@@ -108,6 +110,7 @@ settings.json        # org-level permission allowlist and deny list
 steerspec-sync.yml   # strspc-sync central config: managed templates and target repos
 templates/           # the templates it distributes (CLAUDE.md org-standards block)
 .steerspec/          # deployment-state.json, written by the sync workflow
+.github/rulesets/    # snapshot of the org rulesets and gate variables, for ruleset-drift.yml
 docs/ORG_SETUP.md    # how to reuse this repo in another organization
 ```
 

@@ -1,0 +1,37 @@
+{
+  "bypass_actors": [
+    {
+      "actor_id": 3225598,
+      "actor_type": "Integration",
+      "bypass_mode": "always"
+    }
+  ],
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "~DEFAULT_BRANCH"
+      ]
+    },
+    "repository_name": {
+      "exclude": [],
+      "include": [
+        "~ALL"
+      ]
+    }
+  },
+  "enforcement": "active",
+  "name": "pr-copilot",
+  "rules": [
+    {
+      "parameters": {
+        "review_draft_pull_requests": false,
+        "review_on_push": true
+      },
+      "type": "copilot_code_review"
+    }
+  ],
+  "source": "SteerSpec",
+  "source_type": "Organization",
+  "target": "branch"
+}
