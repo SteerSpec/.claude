@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Compares the live org rulesets and strspc-gate variables with the committed
-# snapshot in .github/rulesets/ and writes a Markdown report of the differences.
+# Compares the live org and enterprise rulesets, the repos they apply to, and
+# the strspc-gate variables with the committed snapshot in .github/rulesets/,
+# and writes a Markdown report of the differences. Bypass actors are not
+# compared: no read-only permission exposes them (see rulesets-snapshot.sh).
 #
 #   .github/scripts/rulesets-drift.sh [REPORT_FILE]   (default: stdout)
 #
@@ -39,17 +41,23 @@ else
   "$here/rulesets-snapshot.sh" "$work/live"
 fi
 
-# One JSON document per side: {org: {name: ruleset}, enterprise: [...], variables: {...}}.
-load() {
-  local dir="$1" org='{}' f
-  for f in "$dir"/org/*.json; do
+# One JSON document per side: {org: {name: ruleset}, enterprise: {name: ruleset},
+# membership: {org: {name: [repo]}, enterprise: {...}}, variables: {...}}.
+load_dir() {
+  local dir="$1" acc='{}' f
+  for f in "$dir"/*.json; do
     [ -e "$f" ] || continue
-    org="$(jq --arg n "$(basename "$f" .json)" --slurpfile r "$f" '. + {($n): $r[0]}' <<<"$org")"
+    acc="$(jq --arg n "$(basename "$f" .json)" --slurpfile r "$f" '. + {($n): $r[0]}' <<<"$acc")"
   done
-  jq -n --argjson org "$org" \
-    --slurpfile ent "$dir/enterprise.json" \
+  echo "$acc"
+}
+load() {
+  local dir="$1"
+  jq -n --argjson org "$(load_dir "$dir/org")" \
+    --argjson ent "$(load_dir "$dir/enterprise")" \
+    --slurpfile mem "$dir/membership.json" \
     --slurpfile vars "$dir/variables.json" \
-    '{org: $org, enterprise: $ent[0], variables: $vars[0]}'
+    '{org: $org, enterprise: $ent, membership: $mem[0], variables: $vars[0]}'
 }
 load "$work/snapshot" >"$work/snapshot.json"
 load "$work/live" >"$work/live.json"
@@ -62,16 +70,14 @@ jq -r -n \
   --arg gate "$GATE" --arg gate_path "$GATE_PATH" --arg gate_ref "$GATE_REF" \
   --argjson gate_repo_id "$GATE_REPO_ID" '
   $s[0] as $s | $l[0] as $l
-  | def actors: [.bypass_actors[]? | {actor_type, actor_id, bypass_mode}];
-    def actor_str: "\(.actor_type)\(if .actor_id then " \(.actor_id)" else "" end) (\(.bypass_mode))";
-    def wfs: [.rules[]? | select(.type == "workflows") | .parameters.workflows[]?];
+  | def wfs: [.rules[]? | select(.type == "workflows") | .parameters.workflows[]?];
     def common($a; $b): ($a | keys) - (($a | keys) - ($b | keys));
     def flatvars: [(.org | to_entries[] | {scope: "org", name: .key, value: .value}),
                    (.repos | to_entries[] | .key as $r | .value | to_entries[]
                     | {scope: $r, name: .key, value: .value})];
     def show: if type == "object" then tojson else . end;
     def is_false: (if type == "object" then .value else . end) | ascii_downcase == "false";
-    ($s.org) as $so | ($l.org) as $lo
+    ($s.org) as $so | ($l.org) as $lo | ($s.enterprise) as $se | ($l.enterprise) as $le
   | [
       # Rulesets added or removed in the org
       ((($lo | keys) - ($so | keys))[] | "Ruleset added: `\(.)`"),
@@ -83,29 +89,24 @@ jq -r -n \
       # Enforcement no longer active
       ($lo | to_entries[] | select(.value.enforcement != "active")
         | "Enforcement of `\(.key)` is `\(.value.enforcement)`, not `active`"),
-      ($l.enterprise[] | select(.enforcement != "active")
-        | "Enforcement of enterprise ruleset `\(.name)` is `\(.enforcement)`, not `active`"),
+      ($le | to_entries[] | select(.value.enforcement != "active")
+        | "Enforcement of enterprise ruleset `\(.key)` is `\(.value.enforcement)`, not `active`"),
 
       # Enterprise rulesets added, removed or changed
-      ((($l.enterprise | map(.name)) - ($s.enterprise | map(.name)))[] | "Enterprise ruleset added: `\(.)`"),
-      ((($s.enterprise | map(.name)) - ($l.enterprise | map(.name)))[] | "Enterprise ruleset removed: `\(.)`"),
-      ($l.enterprise[] as $e | $s.enterprise[] | select(.name == $e.name and . != $e)
-        | "Enterprise ruleset changed: `\(.name)`"),
+      ((($le | keys) - ($se | keys))[] | "Enterprise ruleset added: `\(.)`"),
+      ((($se | keys) - ($le | keys))[] | "Enterprise ruleset removed: `\(.)`"),
+      (common($se; $le)[] | select($se[.] != $le[.]) | "Enterprise ruleset changed: `\(.)` (see the diff below)"),
 
-      # New bypass actors on an existing ruleset
-      (common($so; $lo)[] as $n
-        | (($lo[$n] | actors) - ($so[$n] | actors))[]
-        | "New bypass actor on `\($n)`: \(actor_str)"),
+      # Repos a ruleset newly applies to, or no longer applies to. For a ruleset
+      # that applies to every repo, a new repo shows up here too.
+      (["org", "enterprise"][] as $k
+        | ($s.membership[$k] // {}) as $sm | ($l.membership[$k] // {}) as $lm
+        | (if $k == "org" then "" else "enterprise ruleset " end) as $what
+        | common($sm; $lm)[] as $n
+        | ((($lm[$n] - $sm[$n])[] | "Repo entered \($what)`\($n)`: `\(.)`"),
+           (($sm[$n] - $lm[$n])[] | "Repo left \($what)`\($n)`: `\(.)`"))),
 
-      # Repos entering or leaving the gate
-      (if $lo[$gate] == null then "`\($gate)` ruleset is missing" else
-        ($lo[$gate].conditions.repository_name // {}) as $lc
-        | ($so[$gate].conditions.repository_name // {}) as $sc
-        | ((($lc.include // []) - ($sc.include // []))[] | "Repo entered `\($gate)`: `\(.)`"),
-          ((($sc.include // []) - ($lc.include // []))[] | "Repo left `\($gate)`: `\(.)`"),
-          ((($lc.exclude // []) - ($sc.exclude // []))[] | "Repo excluded from `\($gate)`: `\(.)`"),
-          ((($sc.exclude // []) - ($lc.exclude // []))[] | "Repo no longer excluded from `\($gate)`: `\(.)`")
-      end),
+      (if $lo[$gate] == null then "`\($gate)` ruleset is missing, or applies to no repo" else empty end),
 
       # The gate workflow: path and ref are fixed; any other change to it is reported too
       (if $lo[$gate] == null then empty else
@@ -159,7 +160,7 @@ jq -r -n --slurpfile l "$work/live.json" --arg gate "$GATE" '
       $l.variables.repos[$r][$n]
       // (if reaches($r; $l.variables.org[$n]) then $l.variables.org[$n].value else null end)
       // "";
-    ($l.org[$gate].conditions.repository_name.include // [])[]
+    ($l.membership.org[$gate] // [])[]
   | . as $r
   | [ (if (val($r; "STRSPC_LINT") | ascii_downcase) == "false" then "STRSPC_LINT=false" else empty end),
       (if (val($r; "STRSPC_CHECK") | ascii_downcase) == "false" then "STRSPC_CHECK=false" else empty end) ] as $o

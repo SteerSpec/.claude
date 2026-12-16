@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Writes a normalized snapshot of the SteerSpec org rulesets and the strspc-gate
-# variables, so that a diff of two snapshots shows only real changes.
+# Writes a normalized snapshot of the SteerSpec org and enterprise rulesets,
+# the repos they apply to, and the strspc-gate variables, so that a diff of two
+# snapshots shows only real changes.
 #
 #   .github/scripts/rulesets-snapshot.sh [OUT_DIR]   (default: .github/rulesets)
 #
@@ -9,19 +10,28 @@
 # compares the live settings with. rulesets-drift.sh runs this same script into
 # a temporary directory, so both sides of the comparison are normalized alike.
 #
-# Needs GH_TOKEN (or a gh login) that can read the org rulesets (organization
-# administration: read) and the Actions variables of the gated repos and the
-# org (variables: read, organization variables: read). An org owner's gh login
-# can; in CI the steerspec-sync App token does.
+# Reads everything through repo endpoints, which need only metadata read on
+# each repo: GitHub offers no read-only permission for the org rulesets
+# endpoints (they accept organization administration write, or an org
+# "Rulesets" permission an App can't be granted read-only). The variables need
+# variables read and organization variables read. An org owner's gh login can
+# read all of it; in CI the steerspec-sync App token does.
+#
+# Bypass actors are NOT covered: the repo endpoints return bypass_actors as
+# null, and no read-only permission exposes them. They are dropped from the
+# snapshot whoever runs it, and need a manual check in the org settings.
 #
 # Writes:
-#   org/<name>.json   each ruleset whose source is the org, from
-#                     GET /orgs/{org}/rulesets/{id}
-#   enterprise.json   the enterprise rulesets as the org's list shows them
-#                     (name, target, enforcement): their bodies are not
-#                     readable through the org endpoint, which returns 404
-#   variables.json    the gate variables of the org and of every repo in the
-#                     strspc-gate ruleset's repository_name.include
+#   org/<name>.json         each ruleset whose source is the org, and
+#   enterprise/<name>.json  each one whose source is the enterprise, from
+#                           GET /repos/{org}/{repo}/rulesets/{id} on a repo it
+#                           applies to (repository_name conditions are not in
+#                           that view; membership.json stands in for them)
+#   membership.json         for each of those rulesets, the repos it applies
+#                           to, from GET /repos/{org}/{repo}/rulesets
+#                           ?includes_parents=true on every repo of the org
+#   variables.json          the gate variables of the org and of every repo
+#                           strspc-gate applies to
 
 set -euo pipefail
 
@@ -39,59 +49,82 @@ out="${1:-$root/.github/rulesets}"
 mkdir -p "$out"
 
 # Drops what changes without a change to the ruleset (ids, links, timestamps,
-# the caller's own bypass right) and sorts the lists GitHub returns in no
-# stable order. A missing bypass_actors key is an error, not an empty list:
-# GitHub leaves it out for callers that cannot see it, and treating that as
-# "no bypass actors" would hide exactly the change this check exists for.
+# the caller's own bypass right) and bypass_actors, which only some callers
+# can see, so the snapshot is the same whoever takes it. Sorts the ref lists
+# GitHub returns in no stable order.
 normalize='
   def sorted: (. // []) | sort;
-  if has("bypass_actors") | not then
-    error("ruleset \(.name): no bypass_actors in the response; the token cannot read them")
-  else . end
-  | del(.id, .node_id, ._links, .created_at, .updated_at, .current_user_can_bypass)
+  del(.id, .node_id, ._links, .created_at, .updated_at, .current_user_can_bypass, .bypass_actors)
   | if .conditions.ref_name then
       .conditions.ref_name.include |= sorted
       | .conditions.ref_name.exclude |= sorted
     else . end
-  | if .conditions.repository_name then
-      .conditions.repository_name.include |= sorted
-      | .conditions.repository_name.exclude |= sorted
-    else . end
-  | .bypass_actors |= sort_by(.actor_type, (.actor_id // 0), .bypass_mode)
 '
 
-list="$(gh api --paginate "orgs/$ORG/rulesets" --jq '.[]' | jq -s '.')"
-if [ "$(jq 'map(select(.source_type == "Organization")) | length' <<<"$list")" -eq 0 ]; then
-  echo "error: no organization rulesets listed for $ORG; is the token allowed to read them?" >&2
+# Every repo of the org, archived ones included: rulesets still apply to them.
+repo_list="$(gh api --paginate "orgs/$ORG/repos?per_page=100" --jq '.[] | {name, visibility}' | jq -s 'sort_by(.name)')"
+if [ "$(jq length <<<"$repo_list")" -eq 0 ]; then
+  echo "error: no repos listed for $ORG; is the token allowed to read them?" >&2
+  exit 1
+fi
+# The list holds only the repos the token can see, so a token scoped to some
+# repos would quietly narrow the check. Public repos can be counted
+# independently; private and internal ones can't without org administration,
+# and rely on the App being installed on all repositories.
+public_seen="$(jq 'map(select(.visibility == "public")) | length' <<<"$repo_list")"
+public_org="$(gh api "orgs/$ORG" --jq .public_repos)"
+if [ "$public_seen" -ne "$public_org" ]; then
+  echo "error: the token sees $public_seen public repos of $ORG, the org has $public_org; is the App installed on all repositories?" >&2
   exit 1
 fi
 
-# Rebuild org/ from scratch, so a ruleset deleted in the org disappears here.
-rm -rf "$out/org"
-mkdir -p "$out/org"
-jq -r '.[] | select(.source_type == "Organization") | "\(.id)\t\(.name)"' <<<"$list" |
-  while IFS=$'\t' read -r id name; do
+# Which org and enterprise rulesets apply to which repo. Repo-level rulesets
+# are each repo's own business and left out.
+applied='[]'
+while IFS= read -r repo; do
+  rs="$(gh api --paginate "repos/$ORG/$repo/rulesets?includes_parents=true&per_page=100" --jq '.[]' |
+    jq -s --arg r "$repo" 'map(select(.source_type == "Organization" or .source_type == "Enterprise")
+                               | {id, name, source_type, repo: $r})')"
+  applied="$(jq --argjson a "$rs" '. + $a' <<<"$applied")"
+done < <(jq -r '.[].name' <<<"$repo_list")
+
+if [ "$(jq 'map(select(.source_type == "Organization")) | length' <<<"$applied")" -eq 0 ]; then
+  echo "error: no organization ruleset applies to any repo of $ORG; is the token allowed to read them?" >&2
+  exit 1
+fi
+
+# Rebuild org/ and enterprise/ from scratch, so a ruleset deleted upstream
+# disappears here.
+rm -rf "$out/org" "$out/enterprise" "$out/enterprise.json"
+mkdir -p "$out/org" "$out/enterprise"
+jq -r 'group_by(.id)[] | (map(.repo) | sort | first) as $r | first
+       | "\(.id)\t\(.source_type)\t\(.name)\t\($r)"' <<<"$applied" |
+  while IFS=$'\t' read -r id type name repo; do
     case "$name" in
       */* | .* | "") echo "error: ruleset name not usable as a file name: '$name'" >&2; exit 1 ;;
     esac
-    gh api "orgs/$ORG/rulesets/$id" | jq -S "$normalize" >"$out/org/$name.json"
+    case "$type" in
+      Organization) dir=org ;;
+      *) dir=enterprise ;;
+    esac
+    if [ -e "$out/$dir/$name.json" ]; then
+      echo "error: two $type rulesets named '$name'" >&2
+      exit 1
+    fi
+    gh api "repos/$ORG/$repo/rulesets/$id" | jq -S "$normalize" >"$out/$dir/$name.json"
   done
 
-jq -S '[.[] | select(.source_type != "Organization")
-        | {name, source_type, source, target, enforcement}] | sort_by(.name)' \
-  <<<"$list" >"$out/enterprise.json"
+jq -S 'def members($t): map(select(.source_type == $t))
+         | group_by(.name) | map({(.[0].name): (map(.repo) | sort)}) | add // {};
+       {org: members("Organization"), enterprise: members("Enterprise")}' \
+  <<<"$applied" >"$out/membership.json"
 
-gate_file="$out/org/$GATE.json"
-if [ ! -f "$gate_file" ]; then
-  echo "error: no $GATE ruleset in $ORG" >&2
-  exit 1
-fi
-# The gate must list its repos by name; a pattern such as ~ALL cannot be turned
-# into the repo list whose variables are read.
-repos="$(jq -r '.conditions.repository_name.include // [] | .[]' "$gate_file")"
-if grep -qE '^~|[*?]' <<<"$repos"; then
-  echo "error: $GATE includes repos by pattern; list them by name" >&2
-  exit 1
+# The gate's repos are the ones it applies to. A missing gate is reported by
+# rulesets-drift.sh as drift, not as an error here, so a disabled or deleted
+# gate opens the issue instead of only failing the run.
+repos="$(jq -r --arg g "$GATE" '.org[$g] // [] | .[]' "$out/membership.json")"
+if [ -z "$repos" ]; then
+  echo "warning: $GATE applies to no repo of $ORG" >&2
 fi
 
 repo_vars='{}'
@@ -99,7 +132,7 @@ repo_vis='{}'
 while IFS= read -r repo; do
   [ -n "$repo" ] || continue
   # Which org variables reach a repo depends on its visibility (see below).
-  vis="$(gh api "repos/$ORG/$repo" --jq .visibility)"
+  vis="$(jq -r --arg r "$repo" '.[] | select(.name == $r) | .visibility' <<<"$repo_list")"
   repo_vis="$(jq --arg r "$repo" --arg v "$vis" '. + {($r): $v}' <<<"$repo_vis")"
   vars="$(gh api --paginate "repos/$ORG/$repo/actions/variables" --jq '.variables[]' |
     jq -s --argjson names "$GATE_VARS" \

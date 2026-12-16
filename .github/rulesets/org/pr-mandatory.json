@@ -1,21 +1,4 @@
 {
-  "bypass_actors": [
-    {
-      "actor_id": null,
-      "actor_type": "EnterpriseOwner",
-      "bypass_mode": "always"
-    },
-    {
-      "actor_id": 3225598,
-      "actor_type": "Integration",
-      "bypass_mode": "always"
-    },
-    {
-      "actor_id": null,
-      "actor_type": "OrganizationAdmin",
-      "bypass_mode": "always"
-    }
-  ],
   "conditions": {
     "ref_name": {
       "exclude": [],
@@ -23,12 +6,6 @@
         "refs/heads/develop",
         "refs/heads/main",
         "~DEFAULT_BRANCH"
-      ]
-    },
-    "repository_name": {
-      "exclude": [],
-      "include": [
-        "~ALL"
       ]
     }
   },

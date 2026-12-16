@@ -1,24 +1,10 @@
 {
-  "bypass_actors": [],
   "conditions": {
     "ref_name": {
       "exclude": [],
       "include": [
         "refs/tags/v*.*.*"
       ]
-    },
-    "repository_name": {
-      "exclude": [],
-      "include": [
-        "strspc-CLI",
-        "strspc-manager",
-        "strspc-pr-approval",
-        "strspc-pr-review",
-        "strspc-rules",
-        "strspc-spec",
-        "strspc-sync"
-      ],
-      "protected": true
     }
   },
   "enforcement": "active",

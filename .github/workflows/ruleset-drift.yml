@@ -1,7 +1,8 @@
 name: Ruleset drift
 
-# Weekly check that the org rulesets, and the strspc-gate variables of the
-# repos the gate covers, still match the snapshot in .github/rulesets/
+# Weekly check that the org and enterprise rulesets, the repos they apply to,
+# and the strspc-gate variables of the repos the gate covers, still match the
+# snapshot in .github/rulesets/
 # (SteerSpec/strspc-cloud#44, item 1). Opens or updates one `ruleset-drift`
 # issue listing the differences, and closes it once live matches again.
 #
@@ -10,11 +11,18 @@ name: Ruleset drift
 #
 # The steerspec-sync App token is read-only: it needs these App permissions,
 # granted on the App and accepted on the org installation:
-#   Organization administration: read   org rulesets
+#   Metadata: read                      rulesets, read through each repo
 #   Variables: read                     repo Actions variables
 #   Organization variables: read        org Actions variables
 # Without them the snapshot step fails, and the run fails rather than closing
 # the issue as clean. The issue itself is written with GITHUB_TOKEN.
+#
+# The rulesets are read through repo endpoints (GET /repos/{o}/{r}/rulesets),
+# not the org ones: GET /orgs/{o}/rulesets accepts only organization
+# administration write, or an org Rulesets permission that cannot be granted
+# read-only. So bypass actors are NOT covered: the repo endpoints return them
+# as null, and no read-only permission exposes them. Check them by hand in the
+# org settings (Settings > Rules > Rulesets) after any change.
 
 on:
   schedule:
@@ -43,11 +51,11 @@ jobs:
           app-id: ${{ secrets.STEERSPEC_APP_ID }}
           private-key: ${{ secrets.STEERSPEC_PRIVATE_KEY }}
           owner: SteerSpec
-          permission-organization-administration: read
+          permission-metadata: read
           # Not declared in this version's action.yml, so Actions warns
           # "Unexpected input". The action requests every permission-* input
-          # it is given (lib/get-permissions-from-inputs.js); the first run
-          # shows whether GitHub accepts these two names.
+          # it is given (lib/get-permissions-from-inputs.js), and GitHub
+          # accepts both names.
           permission-actions-variables: read
           permission-organization-actions-variables: read
 

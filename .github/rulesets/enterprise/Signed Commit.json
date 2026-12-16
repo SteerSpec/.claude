@@ -1,0 +1,20 @@
+{
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "~ALL"
+      ]
+    }
+  },
+  "enforcement": "active",
+  "name": "Signed Commit",
+  "rules": [
+    {
+      "type": "required_signatures"
+    }
+  ],
+  "source": "consulare",
+  "source_type": "Enterprise",
+  "target": "branch"
+}

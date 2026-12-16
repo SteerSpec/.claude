@@ -1,11 +1,4 @@
 {
-  "bypass_actors": [
-    {
-      "actor_id": null,
-      "actor_type": "OrganizationAdmin",
-      "bypass_mode": "pull_request"
-    }
-  ],
   "conditions": {
     "ref_name": {
       "exclude": [],
@@ -13,21 +6,6 @@
         "refs/heads/develop",
         "refs/heads/main"
       ]
-    },
-    "repository_name": {
-      "exclude": [],
-      "include": [
-        ".github",
-        "strspc-CLI",
-        "strspc-manager",
-        "strspc-pr-approval",
-        "strspc-pr-review",
-        "strspc-rules",
-        "strspc-spec",
-        "strspc-sync",
-        "strspc-www"
-      ],
-      "protected": true
     }
   },
   "enforcement": "active",
