@@ -95,16 +95,22 @@ if grep -qE '^~|[*?]' <<<"$repos"; then
 fi
 
 repo_vars='{}'
+repo_vis='{}'
 while IFS= read -r repo; do
   [ -n "$repo" ] || continue
+  # Which org variables reach a repo depends on its visibility (see below).
+  vis="$(gh api "repos/$ORG/$repo" --jq .visibility)"
+  repo_vis="$(jq --arg r "$repo" --arg v "$vis" '. + {($r): $v}' <<<"$repo_vis")"
   vars="$(gh api --paginate "repos/$ORG/$repo/actions/variables" --jq '.variables[]' |
     jq -s --argjson names "$GATE_VARS" \
       'map(select(.name as $n | $names | index($n))) | map({(.name): .value}) | add // {}')"
   repo_vars="$(jq --arg r "$repo" --argjson v "$vars" '. + {($r): $v}' <<<"$repo_vars")"
 done <<<"$repos"
 
-# Org-level gate variables apply to every repo that does not set its own, so an
-# org-wide STRSPC_LINT=false would turn the gate off everywhere at once.
+# Org-level gate variables apply to every repo in their scope that does not set
+# its own, so an org-wide STRSPC_LINT=false would turn the gate off everywhere at
+# once. Scope: visibility "all" reaches every repo, "private" the private and
+# internal ones, "selected" the repos listed in selected_repositories.
 org_vars="$(gh api --paginate "orgs/$ORG/actions/variables" --jq '.variables[]' |
   jq -s --argjson names "$GATE_VARS" 'map(select(.name as $n | $names | index($n)))')"
 org_out="$(jq 'map({(.name): {value, visibility}}) | add // {}' <<<"$org_vars")"
@@ -114,7 +120,7 @@ for name in $(jq -r '.[] | select(.visibility == "selected") | .name' <<<"$org_v
   org_out="$(jq --arg n "$name" --argjson s "$sel" '.[$n].selected_repositories = $s' <<<"$org_out")"
 done
 
-jq -S -n --argjson org "$org_out" --argjson repos "$repo_vars" \
-  '{org: $org, repos: $repos}' >"$out/variables.json"
+jq -S -n --argjson org "$org_out" --argjson repos "$repo_vars" --argjson vis "$repo_vis" \
+  '{org: $org, repos: $repos, repo_visibility: $vis}' >"$out/variables.json"
 
 echo "snapshot written to $out" >&2

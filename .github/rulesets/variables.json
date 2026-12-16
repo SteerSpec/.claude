@@ -1,5 +1,16 @@
 {
   "org": {},
+  "repo_visibility": {
+    ".github": "public",
+    "strspc-CLI": "public",
+    "strspc-manager": "public",
+    "strspc-pr-approval": "public",
+    "strspc-pr-review": "public",
+    "strspc-rules": "public",
+    "strspc-spec": "public",
+    "strspc-sync": "public",
+    "strspc-www": "internal"
+  },
   "repos": {
     ".github": {
       "STRSPC_RELEASE_BRANCH": "develop"

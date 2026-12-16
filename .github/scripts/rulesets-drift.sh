@@ -23,6 +23,9 @@ report="${1:-/dev/stdout}"
 GATE="strspc-gate"
 GATE_PATH=".github/workflows/strspc-required.yml"
 GATE_REF="refs/tags/v1"
+# SteerSpec/.github, which holds strspc-required.yml. Checked by id because the
+# ruleset names the repo only by id.
+GATE_REPO_ID=1187818478
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -56,7 +59,8 @@ load "$work/live" >"$work/live.json"
 # snapshot that recorded a bad state cannot make it pass.
 jq -r -n \
   --slurpfile s "$work/snapshot.json" --slurpfile l "$work/live.json" \
-  --arg gate "$GATE" --arg gate_path "$GATE_PATH" --arg gate_ref "$GATE_REF" '
+  --arg gate "$GATE" --arg gate_path "$GATE_PATH" --arg gate_ref "$GATE_REF" \
+  --argjson gate_repo_id "$GATE_REPO_ID" '
   $s[0] as $s | $l[0] as $l
   | def actors: [.bypass_actors[]? | {actor_type, actor_id, bypass_mode}];
     def actor_str: "\(.actor_type)\(if .actor_id then " \(.actor_id)" else "" end) (\(.bypass_mode))";
@@ -110,6 +114,8 @@ jq -r -n \
           else
             ($lw[] | select(.ref != $gate_ref) | "`\($gate)` runs its workflow at `\(.ref)`, not `\($gate_ref)`"),
             ($lw[] | select(.path != $gate_path) | "`\($gate)` runs `\(.path)`, not `\($gate_path)`"),
+            ($lw[] | select(.repository_id != $gate_repo_id)
+              | "`\($gate)` runs its workflow from repository id `\(.repository_id)`, not SteerSpec/.github (`\($gate_repo_id)`)"),
             (if $so[$gate] != null and ($so[$gate] | wfs) != $lw
              then "`\($gate)` workflows rule changed: \(($so[$gate] | wfs) | tojson) → \($lw | tojson)"
              else empty end)
@@ -143,7 +149,16 @@ jq -r -n \
 # STRSPC_REFS unset is not gated at all (see strspc-required.yml).
 jq -r -n --slurpfile l "$work/live.json" --arg gate "$GATE" '
   $l[0] as $l
-  | def val($r; $n): ($l.variables.repos[$r][$n] // $l.variables.org[$n].value // "");
+  | def reaches($r; $v):
+      if $v == null then false
+      elif $v.visibility == "all" then true
+      elif $v.visibility == "private" then ($l.variables.repo_visibility[$r] // "public") != "public"
+      elif $v.visibility == "selected" then (($v.selected_repositories // []) | index($r)) != null
+      else false end;
+    def val($r; $n):
+      $l.variables.repos[$r][$n]
+      // (if reaches($r; $l.variables.org[$n]) then $l.variables.org[$n].value else null end)
+      // "";
     ($l.org[$gate].conditions.repository_name.include // [])[]
   | . as $r
   | [ (if (val($r; "STRSPC_LINT") | ascii_downcase) == "false" then "STRSPC_LINT=false" else empty end),
@@ -154,9 +169,16 @@ jq -r -n --slurpfile l "$work/live.json" --arg gate "$GATE" '
        then ": not gated at all" else "" end)
 ' >"$work/optouts.md"
 
-(cd "$work" && diff -ru snapshot live >diff.txt) || true
+# diff exits 0 when the trees match, 1 when they differ, and more than 1 when
+# it could not compare them: that is an error, never a clean result.
+diff_rc=0
+(cd "$work" && diff -ru snapshot live >diff.txt) || diff_rc=$?
+if [ "$diff_rc" -gt 1 ]; then
+  echo "error: diff could not compare the snapshot with live (exit $diff_rc)" >&2
+  exit 1
+fi
 
-if [ ! -s "$work/findings.md" ] && [ ! -s "$work/diff.txt" ]; then
+if [ ! -s "$work/findings.md" ] && [ "$diff_rc" -eq 0 ]; then
   echo "No drift: live org rulesets and gate variables match the snapshot." >"$report"
   exit 0
 fi
@@ -167,7 +189,8 @@ if [ ! -s "$work/findings.md" ]; then
   echo "- Live settings differ from the snapshot in a way no named check covers (see the diff below)" >"$work/findings.md"
 fi
 
-# Keeps the report under the 65536-character issue body limit.
+# The issue body is limited to 65536 characters. The diff is capped first, as
+# the largest part; the whole report is capped below.
 max_diff=50000
 {
   echo "## Ruleset drift"
@@ -199,5 +222,26 @@ max_diff=50000
   echo "</details>"
   echo
   echo "If the change was intended, run \`.github/scripts/rulesets-snapshot.sh\` and open a PR with the result. Otherwise undo it in the org settings."
-} >"$report"
+} >"$work/report.md"
+
+# Cap the whole report, cutting at a line boundary so no character is split,
+# then close any code fence or <details> block the cut left open. Bytes are
+# counted, which is never less than characters, and the budget leaves room for
+# the closing lines and the run link the workflow appends.
+max_report=60000
+if [ "$(wc -c <"$work/report.md")" -gt "$max_report" ]; then
+  LC_ALL=C awk -v max="$max_report" '{ n += length($0) + 1; if (n > max) exit; print }' \
+    "$work/report.md" >"$work/cut.md"
+  {
+    cat "$work/cut.md"
+    if [ $(( $(grep -c '^```' "$work/cut.md" || true) % 2 )) -eq 1 ]; then echo '```'; fi
+    if grep -q '^<details>' "$work/cut.md" && ! grep -q '^</details>' "$work/cut.md"; then
+      echo; echo "</details>"
+    fi
+    echo
+    echo "**Report truncated:** it was over $max_report bytes. Run \`.github/scripts/rulesets-drift.sh\` locally for the full report."
+  } >"$report"
+else
+  cat "$work/report.md" >"$report"
+fi
 exit 3
