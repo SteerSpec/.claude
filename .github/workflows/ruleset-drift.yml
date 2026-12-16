@@ -45,8 +45,9 @@ jobs:
           owner: SteerSpec
           permission-organization-administration: read
           # Not declared in this version's action.yml, so Actions warns
-          # "Unexpected input"; the action still requests every permission-*
-          # input it is given (lib/get-permissions-from-inputs.js).
+          # "Unexpected input". The action requests every permission-* input
+          # it is given (lib/get-permissions-from-inputs.js); the first run
+          # shows whether GitHub accepts these two names.
           permission-actions-variables: read
           permission-organization-actions-variables: read
 
