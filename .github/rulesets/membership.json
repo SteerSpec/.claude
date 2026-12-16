@@ -1,0 +1,98 @@
+{
+  "enterprise": {
+    "Compliance": [
+      ".claude",
+      ".github",
+      ".github-private",
+      "homebrew-tap",
+      "main",
+      "strspc-CLI",
+      "strspc-cloud",
+      "strspc-demo",
+      "strspc-manager",
+      "strspc-marketing",
+      "strspc-pr-approval",
+      "strspc-pr-review",
+      "strspc-rules",
+      "strspc-spec",
+      "strspc-sync",
+      "strspc-www"
+    ],
+    "Signed Commit": [
+      ".claude",
+      ".github",
+      ".github-private",
+      "homebrew-tap",
+      "main",
+      "strspc-CLI",
+      "strspc-cloud",
+      "strspc-demo",
+      "strspc-manager",
+      "strspc-marketing",
+      "strspc-pr-approval",
+      "strspc-pr-review",
+      "strspc-rules",
+      "strspc-spec",
+      "strspc-sync",
+      "strspc-www"
+    ]
+  },
+  "org": {
+    "pr-copilot": [
+      ".claude",
+      ".github",
+      ".github-private",
+      "homebrew-tap",
+      "main",
+      "strspc-CLI",
+      "strspc-cloud",
+      "strspc-demo",
+      "strspc-manager",
+      "strspc-marketing",
+      "strspc-pr-approval",
+      "strspc-pr-review",
+      "strspc-rules",
+      "strspc-spec",
+      "strspc-sync",
+      "strspc-www"
+    ],
+    "pr-mandatory": [
+      ".claude",
+      ".github",
+      ".github-private",
+      "homebrew-tap",
+      "main",
+      "strspc-CLI",
+      "strspc-cloud",
+      "strspc-demo",
+      "strspc-manager",
+      "strspc-marketing",
+      "strspc-pr-approval",
+      "strspc-pr-review",
+      "strspc-rules",
+      "strspc-spec",
+      "strspc-sync",
+      "strspc-www"
+    ],
+    "release-tags-immutable": [
+      "strspc-CLI",
+      "strspc-manager",
+      "strspc-pr-approval",
+      "strspc-pr-review",
+      "strspc-rules",
+      "strspc-spec",
+      "strspc-sync"
+    ],
+    "strspc-gate": [
+      ".github",
+      "strspc-CLI",
+      "strspc-manager",
+      "strspc-pr-approval",
+      "strspc-pr-review",
+      "strspc-rules",
+      "strspc-spec",
+      "strspc-sync",
+      "strspc-www"
+    ]
+  }
+}

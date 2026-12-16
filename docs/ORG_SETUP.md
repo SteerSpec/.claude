@@ -17,7 +17,7 @@ is about SteerSpec.
 | `.gitignore` | Keeps `settings.local.json` out of the repo | Copy unchanged |
 | `.github/workflows/steerspec-sync.yml`, `steerspec-monitor.yml`, `steerspec-conflict.yml` | Run strspc-sync with this repo as the central config (optional, see checklist item 6) | Copy unchanged if you use strspc-sync; they read only org secrets |
 | `steerspec-sync.yml`, `templates/` | What strspc-sync distributes and to whom | Rewrite: targets, exclusions and the template text are all SteerSpec's |
-| `.github/workflows/ruleset-drift.yml`, `.github/scripts/rulesets-*.sh`, `.github/rulesets/` | Weekly drift check of the org rulesets and the strspc-gate variables (optional, see checklist item 6) | Copy the workflow and scripts, change `ORG`, `GATE` and the gate constants if yours differ, then delete `.github/rulesets/` and run `rulesets-snapshot.sh` to take your own snapshot |
+| `.github/workflows/ruleset-drift.yml`, `.github/scripts/rulesets-*.sh`, `.github/rulesets/` | Weekly drift check of the org and enterprise rulesets, the repos they apply to, and the strspc-gate variables; bypass actors are not covered (optional, see checklist item 6) | Copy the workflow and scripts, change `ORG`, `GATE` and the gate constants if yours differ, then delete `.github/rulesets/` and run `rulesets-snapshot.sh` to take your own snapshot |
 
 Read the header comment of each workflow before changing anything in it. Each one records a
 choice that looked optional and was not (`pull_request_target` versus `pull_request`, PAT
@@ -68,9 +68,12 @@ Everything the workflows assume about the organization, in the order to set it u
    `sync.dry-run: true` first and read the job summary before flipping it. A template whose
    destination is under `.github/workflows/` (pr-title) also needs the App's Workflows
    permission (read and write). `ruleset-drift.yml` mints a read-only token from the same
-   App and needs Organization rulesets, Variables and Organization variables, all read
-   (Organization administration read does not cover the org rulesets endpoints). A
-   permission added to the App takes effect only after an org owner accepts it on the
+   App and needs Metadata, Variables and Organization variables, all read. It reads the
+   rulesets through each repo, because the org rulesets endpoints accept only Organization
+   administration write or an org Rulesets permission that can't be granted read-only. So
+   it does **not** cover bypass actors: the repo endpoints return them as null and no
+   read-only permission exposes them. Check the bypass list of each org ruleset by hand.
+   A permission added to the App takes effect only after an org owner accepts it on the
    App's organization installation (Settings → GitHub Apps → steerspec-sync); until then
    the workflow's token step fails, because it requests a permission the installation
    lacks.

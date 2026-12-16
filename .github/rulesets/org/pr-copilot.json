@@ -1,22 +1,9 @@
 {
-  "bypass_actors": [
-    {
-      "actor_id": 3225598,
-      "actor_type": "Integration",
-      "bypass_mode": "always"
-    }
-  ],
   "conditions": {
     "ref_name": {
       "exclude": [],
       "include": [
         "~DEFAULT_BRANCH"
-      ]
-    },
-    "repository_name": {
-      "exclude": [],
-      "include": [
-        "~ALL"
       ]
     }
   },
