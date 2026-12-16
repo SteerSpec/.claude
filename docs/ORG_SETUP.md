@@ -68,8 +68,8 @@ Everything the workflows assume about the organization, in the order to set it u
    `sync.dry-run: true` first and read the job summary before flipping it. A template whose
    destination is under `.github/workflows/` (pr-title) also needs the App's Workflows
    permission (read and write). `ruleset-drift.yml` mints a read-only token from the same
-   App and needs Organization administration, Variables and Organization variables, all
-   read.
+   App and needs Organization rulesets, Variables and Organization variables, all read
+   (Organization administration read does not cover the org rulesets endpoints).
 7. **Pin sync from a skills repo (optional).** If another repo publishes skills cross-linked
    here, its pin-sync workflow has to target your marketplace. SteerSpec's
    `strspc-pr-review` hard-codes `TARGET_REPO: SteerSpec/.claude` in
