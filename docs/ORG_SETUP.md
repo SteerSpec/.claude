@@ -73,6 +73,8 @@ Everything the workflows assume about the organization, in the order to set it u
    administration write or an org Rulesets permission that can't be granted read-only. So
    it does **not** cover bypass actors: the repo endpoints return them as null and no
    read-only permission exposes them. Check the bypass list of each org ruleset by hand.
+   The App must be installed on all repositories: the check covers only the repos its token
+   sees, and fails when it sees fewer public repos than the org has.
    A permission added to the App takes effect only after an org owner accepts it on the
    App's organization installation (Settings → GitHub Apps → steerspec-sync); until then
    the workflow's token step fails, because it requests a permission the installation

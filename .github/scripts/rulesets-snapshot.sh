@@ -67,6 +67,16 @@ if [ "$(jq length <<<"$repo_list")" -eq 0 ]; then
   echo "error: no repos listed for $ORG; is the token allowed to read them?" >&2
   exit 1
 fi
+# The list holds only the repos the token can see, so a token scoped to some
+# repos would quietly narrow the check. Public repos can be counted
+# independently; private and internal ones can't without org administration,
+# and rely on the App being installed on all repositories.
+public_seen="$(jq 'map(select(.visibility == "public")) | length' <<<"$repo_list")"
+public_org="$(gh api "orgs/$ORG" --jq .public_repos)"
+if [ "$public_seen" -ne "$public_org" ]; then
+  echo "error: the token sees $public_seen public repos of $ORG, the org has $public_org; is the App installed on all repositories?" >&2
+  exit 1
+fi
 
 # Which org and enterprise rulesets apply to which repo. Repo-level rulesets
 # are each repo's own business and left out.
