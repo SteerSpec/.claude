@@ -77,29 +77,29 @@ targets:
   # (pr-review, cloud).
   overrides:
     - repo: SteerSpec/strspc-pr-review
-      exclude_templates:
+      exclude-templates:
         - dependabot
         - pr-title
     - repo: SteerSpec/strspc-www
-      exclude_templates:
+      exclude-templates:
         - dependabot
     # Copied from strspc-pr-review: npm ecosystem, commitlint group, fix: prefix
     # (action.yml pins ship to consumers, so a bump must release).
     - repo: SteerSpec/strspc-pr-approval
-      exclude_templates:
+      exclude-templates:
         - dependabot
         - pr-title
     # A Homebrew tap has no rules/ realm, so the org-standards CLAUDE.md block
     # does not apply; it still takes the dependabot template.
     - repo: SteerSpec/homebrew-tap
-      exclude_templates:
+      exclude-templates:
         - claude-md
         - pr-title
     - repo: SteerSpec/strspc-spec
-      exclude_templates:
+      exclude-templates:
         - pr-title
     - repo: SteerSpec/strspc-cloud
-      exclude_templates:
+      exclude-templates:
         - pr-title
 
 sync:
