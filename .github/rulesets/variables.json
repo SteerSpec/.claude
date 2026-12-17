@@ -8,8 +8,7 @@
     "strspc-pr-review": "public",
     "strspc-rules": "public",
     "strspc-spec": "public",
-    "strspc-sync": "public",
-    "strspc-www": "internal"
+    "strspc-sync": "public"
   },
   "repos": {
     ".github": {
@@ -40,10 +39,6 @@
     },
     "strspc-sync": {
       "STRSPC_RELEASE_BRANCH": "develop"
-    },
-    "strspc-www": {
-      "STRSPC_CHECK": "false",
-      "STRSPC_LINT": "false"
     }
   }
 }
