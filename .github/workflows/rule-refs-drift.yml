@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: SteerSpec/strspc-CLI/.github/actions/setup-strspc@1ce43e4484d9451083c0774a9926178889d684f2  # CLI #92
+      - uses: SteerSpec/strspc-CLI/.github/actions/setup-strspc@5e2d910813ece376d70c321dd10dca64c116444e  # CLI #92
         with:
           version: "1.46.0"
       - name: Point the core pin at the latest release
