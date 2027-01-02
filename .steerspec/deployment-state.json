@@ -16,7 +16,7 @@
         "hash": "b3_359e061f32b45ebadd0de2d9bbd281eff6409c3d060e7bbd03e0598a7b5d2a41",
         "timestamp": "2026-12-11T18:38:49.756634468Z",
         "pr_number": 499,
-        "pr_status": "open",
+        "pr_status": "merged",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
@@ -45,7 +45,7 @@
         "hash": "b3_a5f3843ba3c6eff5213e0d81f62f74f386a34afeb57ed14b5169ed51f4e2bbfd",
         "timestamp": "2026-12-11T18:38:46.187946872Z",
         "pr_number": 50,
-        "pr_status": "open",
+        "pr_status": "merged",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
@@ -67,7 +67,7 @@
         "hash": "b3_a5f3843ba3c6eff5213e0d81f62f74f386a34afeb57ed14b5169ed51f4e2bbfd",
         "timestamp": "2026-12-11T18:38:30.453437301Z",
         "pr_number": 7,
-        "pr_status": "open",
+        "pr_status": "merged",
         "previous_version": "1.0.3",
         "sections": [
           "org-standards"
@@ -93,7 +93,7 @@
         "hash": "b3_e047af6741fc67e15cb6c1ad9a2bde6d477a9ab8c61c5790db12eea29c07c4d6",
         "timestamp": "2026-12-11T18:38:33.583405556Z",
         "pr_number": 518,
-        "pr_status": "open",
+        "pr_status": "merged",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
@@ -122,7 +122,7 @@
         "hash": "b3_ac3b583a9e26d2d00b7a6a4f1cfd0cb5f5c5220a633545444e76fedf44bf61a9",
         "timestamp": "2026-12-11T18:38:34.037241058Z",
         "pr_number": 74,
-        "pr_status": "open",
+        "pr_status": "merged",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
@@ -136,7 +136,7 @@
         "hash": "b3_b04b0fe765379d2c93577b903dcc7604b3ab9883686bf787b20f9111d226af7b",
         "timestamp": "2026-12-11T18:38:36.997207191Z",
         "pr_number": 259,
-        "pr_status": "open",
+        "pr_status": "merged",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
@@ -150,7 +150,7 @@
         "hash": "b3_a5f3843ba3c6eff5213e0d81f62f74f386a34afeb57ed14b5169ed51f4e2bbfd",
         "timestamp": "2026-12-11T18:38:40.078215366Z",
         "pr_number": 325,
-        "pr_status": "open",
+        "pr_status": "merged",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
@@ -179,7 +179,7 @@
         "hash": "b3_380a2584e4a6def94f8c9d79c5ee713798a11c9e96c5a48376ec11c4d83e9ea2",
         "timestamp": "2026-12-11T18:38:40.34475285Z",
         "pr_number": 92,
-        "pr_status": "open",
+        "pr_status": "merged",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
@@ -201,7 +201,7 @@
         "hash": "b3_93306d1ac42f6a82165bc6feb9ddc957d048cbb029aaf31816339a3c0ec4c1ef",
         "timestamp": "2026-12-11T18:38:44.423505944Z",
         "pr_number": 315,
-        "pr_status": "open",
+        "pr_status": "merged",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
@@ -225,10 +225,10 @@
     "SteerSpec/strspc-www": {
       "claude-md": {
         "version": "1.0.3",
-        "hash": "b3_b060c0f584b7b7f668c163d3cfc8368de3e3aca24a9ab7fd5787c6ea2b158b44",
-        "timestamp": "2026-12-11T18:38:45.731335108Z",
+        "hash": "b3_a5f373497abc70cff6acd1dac2ae8cc8263fb41bd89ee30377ec55340a94f39a",
+        "timestamp": "2027-01-02T09:23:24.292652571Z",
         "pr_number": 398,
-        "pr_status": "open",
+        "pr_status": "merged",
         "previous_version": "1.0.2",
         "sections": [
           "org-standards"
@@ -245,6 +245,6 @@
       }
     }
   },
-  "hash": "b3_4850b00d034a03f8de77fe32e2c1860d53b917a83e00707a911bb3d38a589d39",
-  "updated_at": "2026-12-11T18:38:49.756802328Z"
+  "hash": "b3_db9c7e1dd9758e9648f0aee8d05723610735f0a0d7e61eeb9781a7a28375dd22",
+  "updated_at": "2027-01-02T09:23:24.292820185Z"
 }
